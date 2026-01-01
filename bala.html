@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeStream | Blood Donation Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo"><i class="fa-solid fa-droplet"></i> LifeStream</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#register">Become a Donor</a></li>
+            <li><a href="#search">Find Donors</a></li>
+        </ul>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <h1>Save a Life, Give Blood 🩸</h1>
+            <p>Your small contribution can be a lifesaver for someone in need.</p>
+            <a href="#register" class="btn-main">Register Now</a>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <section id="register" class="card">
+            <h2><i class="fa-solid fa-user-plus"></i> Donor Registration</h2>
+            <form id="donorForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="name" placeholder="Enter your name" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Blood Group</label>
+                        <select id="bloodGroup" required>
+                            <option value="">Select Group</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" id="age" placeholder="Min 18" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Contact Number</label>
+                    <input type="tel" id="phone" placeholder="Your mobile number" required>
+                </div>
+                <button type="submit" class="btn-submit">Register as Donor</button>
+            </form>
+            <div id="message"></div>
+        </section>
+
+        <section id="search" class="card">
+            <h2><i class="fa-solid fa-magnifying-glass"></i> Search Available Donors</h2>
+            <input type="text" id="searchInput" placeholder="Filter by blood group (e.g., O+)..." onkeyup="filterDonors()">
+            
+            <div class="table-container">
+                <table id="donorTable">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Blood Group</th>
+                            <th>Contact</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="donorTableBody">
+                        <tr>
+                            <td>Amit Verma</td>
+                            <td><span class="blood-badge">O+</span></td>
+                            <td>9876543210</td>
+                            <td><span class="status available">Available</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 LifeStream Blood Bank. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
